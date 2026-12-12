@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
+import { useTexture } from '@react-three/drei';
+import portraitUrl from '../assets/portrait.webp';
 import { store, clamp, lerp, ease, easeOut } from '../store.js';
 import { sampleWord, measure, glowTexture } from './textures.js';
 
 /* ---------------- Particle word: PORTFOLIO → SUDEEP ---------------- */
-// Flip SHOW_PORTRAIT to true once you add your own transparent-background portrait
-const SHOW_PORTRAIT = false;
+const SHOW_PORTRAIT = true;
 const pointsVert = /* glsl */ `
 attribute vec3 aA;
 attribute vec3 aB;
@@ -120,8 +121,9 @@ const wordRatio = { v: 0.78 };
 export default function Hero() {
   const { size, camera, gl } = useThree();
   const [data, setData] = useState(null);
-  // To enable the smoke portrait later: add src/assets/portrait.webp, import it, pass it to uTex, and set SHOW_PORTRAIT = true
-  const tex = useMemo(() => new THREE.Texture(), []);
+  const tex = useTexture(portraitUrl);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
 
   const textGroup = useRef();
   const portrait = useRef();
