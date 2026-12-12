@@ -501,13 +501,14 @@ html.has-cursor * {
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(6rem, 16vw, 17rem);
-  line-height: 0.85;
+  line-height: 1.02;
   letter-spacing: -0.03em;
 }
 .jy-d {
   display: inline-block;
   overflow: hidden;
-  padding-right: 0.04em;
+  padding: 0.08em 0.14em 0.02em 0;
+  margin-right: -0.1em;
 }
 .jy-d > span {
   display: inline-block;
