@@ -51,7 +51,7 @@ void main(){ float d = length(gl_PointCoord-0.5); gl_FragColor = vec4(vec3(1.0),
 export function Dust() {
   const { gl } = useThree();
   const geo = useMemo(() => {
-    const N = store.mobile ? 2200 : 4200;
+    const N = store.mobile ? 900 : 4200;
     const p = new Float32Array(N * 3);
     const r = new Float32Array(N);
     for (let i = 0; i < N; i++) {
@@ -107,10 +107,13 @@ export function GroundMist() {
   const refs = useRef([]);
   const layers = useMemo(
     () =>
-      [
-        { y: FLOOR + 0.35, o: 0.26 },
-        { y: FLOOR + 1.1, o: 0.12 },
-      ].map((l) => ({
+      (store.mobile
+        ? [{ y: FLOOR + 0.35, o: 0.28 }]
+        : [
+            { y: FLOOR + 0.35, o: 0.26 },
+            { y: FLOOR + 1.1, o: 0.12 },
+          ]
+      ).map((l) => ({
         ...l,
         mat: new THREE.ShaderMaterial({
           transparent: true,

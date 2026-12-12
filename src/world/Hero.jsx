@@ -139,7 +139,7 @@ export default function Hero() {
     const timeout = new Promise((r) => setTimeout(r, 2500));
     Promise.race([Promise.all([document.fonts.load(font), document.fonts.load('400 40px "Instrument Serif"'), document.fonts.load('500 20px "JetBrains Mono"')]), timeout]).then(() => {
       if (!alive) return;
-      const N = store.mobile ? 9000 : 22000;
+      const N = store.mobile ? 5500 : 22000;
       const norm = measure('PORTFOLIO', font);
       const A = sampleWord('PORTFOLIO', N, norm, font);
       const B = sampleWord('SUDEEP', N, norm, font);
@@ -183,7 +183,7 @@ export default function Hero() {
           uMorph: { value: 0 },
           uDisperse: { value: 0 },
           uTime: { value: 0 },
-          uSize: { value: store.mobile ? 3.0 : 2.7 },
+          uSize: { value: store.mobile ? 3.4 : 2.7 },
           uPR: { value: 1 },
           uMouse: { value: new THREE.Vector2(9, 9) },
           uOpacity: { value: 1 },
@@ -325,9 +325,11 @@ export default function Hero() {
           </mesh>
         </>
       )}
-      <mesh material={veils[1]} position={[0, lay.py - lay.H * 0.2, -0.7]} renderOrder={4}>
-        <planeGeometry args={[lay.visW * 1.3, lay.H * 1.55]} />
-      </mesh>
+      {!store.mobile && (
+        <mesh material={veils[1]} position={[0, lay.py - lay.H * 0.2, -0.7]} renderOrder={4}>
+          <planeGeometry args={[lay.visW * 1.3, lay.H * 1.55]} />
+        </mesh>
+      )}
       <mesh material={veils[0]} position={[0, lay.py - lay.H * 0.25, 0.5]} renderOrder={6}>
         <planeGeometry args={[lay.visW * 1.2, lay.H * 1.5]} />
       </mesh>

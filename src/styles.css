@@ -815,13 +815,19 @@ html.has-cursor * {
   .tw-label .mono {
     font-size: 8.5px;
   }
+  .nav {
+    padding: max(1.1rem, env(safe-area-inset-top)) var(--pad) 0;
+  }
+  .nav-links {
+    gap: 1.2rem;
+  }
   .pnl-journey {
     justify-content: flex-end;
     padding-bottom: 8vh;
     background: linear-gradient(to top, rgba(9, 9, 10, 0.85), transparent 55%);
   }
   .jy-year {
-    font-size: 7.5rem;
+    font-size: clamp(4.2rem, 22vw, 7.5rem);
   }
   .pnl-certs {
     padding-top: 10vh;
