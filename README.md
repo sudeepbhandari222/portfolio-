@@ -10,7 +10,7 @@ An interactive 3D web portfolio built with React, Three.js (React Three Fiber), 
 | --- | --- |
 | **Hero Chamber** | 3D particle morph (*PORTFOLIO* → *SUDEEP*) with real-time GLSL smoke veils |
 | **Portal** | Breathing particle ring framing the entry |
-| **Project Gallery** | Reflective glass monoliths showcasing featured work (including *SwasthyaSutra*) |
+| **Project Gallery** | Reflective glass monoliths showcasing featured work (including *Grasshopper's Playground* and *SwasthyaSutra*) |
 | **Skills Constellation** | Interactive 3D neural network of languages, tools, and technologies |
 | **Stats & Honors** | Glowing stat towers and hackathon highlights |
 | **Journey Corridor** | Lit architectural doorways tracing milestones from 2025 onward |

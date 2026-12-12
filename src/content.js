@@ -1,12 +1,19 @@
 export const GROUPS = {
   'Markup & Style': ['HTML5', 'CSS3', 'Tailwind CSS', 'Responsive UI'],
-  Scripting: ['JavaScript', 'React', 'Framer Motion', 'DOM'],
+  Scripting: ['JavaScript', 'TypeScript', 'React', 'HTML5 Canvas'],
+  Backend: ['Node.js', 'Express', 'Socket.IO', 'REST APIs'],
   Tooling: ['Vite', 'Git', 'GitHub', 'VS Code'],
-  Learning: ['ES6+', 'REST APIs', 'UI Design', 'Problem Solving'],
 };
 export const SKILLS = Object.entries(GROUPS).flatMap(([g, ws]) => ws.map((w) => ({ w, g })));
 
 export const PROJECTS = [
+  {
+    tag: 'Realtime · Multiplayer · Game',
+    title: "Grasshopper's",
+    em: 'Playground',
+    desc: 'A real-time, cross-device multiplayer party game hub (Sketch & Guess, Guess the Imposter, UNO) with live Socket.IO rooms, Canvas stroke streaming, and authoritative server state.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Socket.IO', 'Tailwind CSS', 'HTML5 Canvas'],
+  },
   {
     tag: 'AI · Healthcare · Hackathon',
     title: 'SwasthyaSutra',
@@ -15,25 +22,18 @@ export const PROJECTS = [
     stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'JavaScript'],
   },
   {
-    tag: 'Web · In Progress',
-    title: 'Next',
-    em: 'Project',
-    desc: 'Currently in the process of learning and building — more JavaScript and interactive web projects coming soon.',
-    stack: ['HTML5', 'CSS3', 'JavaScript'],
-  },
-  {
     tag: 'Lab · Upcoming',
     title: 'Code',
     em: 'Archive',
-    desc: 'A space reserved for upcoming frontend experiments, UI challenges, and future hackathon builds.',
-    stack: ['JavaScript', 'React', 'Tailwind CSS'],
+    desc: 'A space reserved for upcoming full-stack experiments, multiplayer prototypes, and future hackathon builds.',
+    stack: ['TypeScript', 'React', 'Node.js'],
   },
 ];
 
 export const STATS = [
   { label: 'Hackathons', value: 2, suffix: '', h: 3.4 },
   { label: 'Runner-Up', value: 1, suffix: 'st', h: 4.8 },
-  { label: 'Projects', value: 1, suffix: '+', h: 2.6 },
+  { label: 'Projects', value: 2, suffix: '+', h: 3.1 },
   { label: 'Certificates', value: 1, suffix: '+', h: 2.9 },
 ];
 
