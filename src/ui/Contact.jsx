@@ -82,7 +82,7 @@ export default function Contact() {
   }, [resume]);
   return (
     <div className="ct">
-      <span className="mono dim">(07) Contact</span>
+      <span className="mono dim">Contact</span>
       <h2 className="ct-title">
         <span className="ln">
           <span>Let’s build</span>

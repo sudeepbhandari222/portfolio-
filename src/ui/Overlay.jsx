@@ -117,7 +117,7 @@ export default function Overlay({ ready }) {
         I.about,
         'pnl-about',
         <>
-          <span className="mono dim kicker">(01) — Enter</span>
+          <span className="mono dim kicker">Enter</span>
           <p className="lead">
             <Words text="I’m exploring the world of *web* *development* — crafting clean interfaces with HTML, CSS, and JavaScript while building at *hackathons.*" />
           </p>
@@ -152,7 +152,7 @@ export default function Overlay({ ready }) {
           `pnl-work ${tl.shots[I[`work${i}`]].pos.x > 0 ? 'side-right' : 'side-left'}`,
           <div className="work-card">
             <div className="wc-top mono dim">
-              <span>(02) Selected Work</span>
+              <span>Selected Work</span>
               <span>
                 0{i + 1} / 0{PROJECTS.length}
               </span>
@@ -197,7 +197,6 @@ export default function Overlay({ ready }) {
         'pnl-skills',
         <>
           <div className="sk-head">
-            <span className="mono dim">(03)</span>
             <h2 className="big">
               <Words text="The *Toolkit*" />
             </h2>
@@ -244,7 +243,6 @@ export default function Overlay({ ready }) {
         'pnl-numbers',
         <>
           <div className="nb-head">
-            <span className="mono dim">(04)</span>
             <h2 className="big">
               <Words text="By the *Numbers*" />
             </h2>
@@ -272,7 +270,7 @@ export default function Overlay({ ready }) {
           I[`journey${i}`],
           'pnl-journey',
           <>
-            <span className="mono dim">(05) The Journey — 0{i + 1}</span>
+            <span className="mono dim">The Journey — 0{i + 1}</span>
             <div className="jy-year">
               {j.year.split('').map((c, k) => (
                 <span key={k} className="jy-d">
@@ -293,7 +291,7 @@ export default function Overlay({ ready }) {
         I.certs,
         'pnl-certs',
         <>
-          <span className="mono dim">(06) Credentials</span>
+          <span className="mono dim">Credentials</span>
           <h2 className="big">
             <Words text="Awards & *credentials*" />
           </h2>
