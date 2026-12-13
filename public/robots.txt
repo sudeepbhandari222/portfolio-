@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sudeep-portfolio-delta.vercel.app/sitemap.xml
