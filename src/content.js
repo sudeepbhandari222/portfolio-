@@ -12,6 +12,8 @@ export const PROJECTS = [
     title: "Grasshopper's",
     em: 'Playground',
     desc: 'A real-time, cross-device multiplayer party game hub (Sketch & Guess, Guess the Imposter, UNO) with live Socket.IO rooms, Canvas stroke streaming, and authoritative server state.',
+    liveUrl: 'https://grasshoppers-playground.netlify.app',
+    repoUrl: 'https://github.com/sudeepbhandari222/Grasshoppers-Playground',
     stack: ['React', 'TypeScript', 'Node.js', 'Socket.IO', 'Tailwind CSS', 'HTML5 Canvas'],
   },
   {

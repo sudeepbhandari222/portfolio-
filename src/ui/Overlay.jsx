@@ -168,6 +168,22 @@ export default function Overlay({ ready }) {
               ))}
             </ul>
             {p.collab && <p className="mono dim wc-collab">{p.collab}</p>}
+            {(p.liveUrl || p.repoUrl) && (
+              <div className="wc-links">
+                {p.liveUrl && (
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="wc-btn primary">
+                    <span>Live Demo</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {p.repoUrl && (
+                  <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="wc-btn">
+                    <span>Source Code</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         )
       )}
