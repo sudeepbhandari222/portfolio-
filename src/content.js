@@ -39,7 +39,7 @@ export const STATS = [
   { label: 'Hackathons', value: 2, suffix: '', h: 3.4 },
   { label: 'Runner-Up', value: 1, suffix: 'st', h: 4.8 },
   { label: 'Projects', value: 2, suffix: '+', h: 3.1 },
-  { label: 'Certificates', value: 1, suffix: '+', h: 2.9 },
+  { label: 'Certificates', value: 7, suffix: '', h: 3.8 },
 ];
 
 export const JOURNEY = [

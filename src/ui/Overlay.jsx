@@ -135,7 +135,9 @@ export default function Overlay({ ready }) {
               <span className="mono dim">Projects</span>
             </div>
             <div>
-              <b>—</b>
+              <b>
+                0<Count to={7} on={onSet.about} />
+              </b>
               <span className="mono dim">Certificates</span>
             </div>
           </div>
