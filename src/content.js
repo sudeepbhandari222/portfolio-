@@ -22,6 +22,7 @@ export const PROJECTS = [
     em: 'Health',
     desc: 'A digital healthcare web platform built at a hackathon — featuring Sanjeevan AI health chat, doctor directory, appointment booking, emergency care, and smart device tracking.',
     collab: 'Built in collaboration with Saurav Bhusal',
+    repoUrl: 'https://github.com/sudeepbhandari222/SwasthyaSutra',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'JavaScript'],
   },
   {
