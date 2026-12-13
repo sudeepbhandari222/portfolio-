@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { L, FLOOR, vis, local } from '../timeline.js';
@@ -16,6 +16,21 @@ export default function Towers() {
   const edgeGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.95, 1, 0.95)), []);
   const v = useMemo(() => new THREE.Vector3(), []);
   const xs = store.mobile ? X.map((x) => x * 0.62) : X;
+
+  useEffect(() => {
+    const gh = STATS.find((s) => s.liveGithub);
+    if (!gh) return;
+    fetch('https://github-contributions-api.jogruber.de/v4/sudeepbhandari222?y=last')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const total = d?.total?.lastYear;
+        if (typeof total === 'number' && total > 0) {
+          gh.value = total;
+          gh.h = Math.min(5.2, Math.max(2.6, 2.4 + total / 25));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useFrame((s) => {
     const d = Math.abs(s.camera.position.z - L.towers);
