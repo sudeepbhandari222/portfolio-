@@ -8,44 +8,141 @@ const SW = 512;
 const SH = 900;
 const RES = 1.6; // supersampled screens
 
-function drawPolicy(g, t) {
+function drawPlayground(g, t) {
   g.fillStyle = '#0b0b0c';
   g.fillRect(0, 0, SW, SH);
   g.font = '500 18px "JetBrains Mono"';
   g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('POLICY  SCAN', 48, 70);
+  g.fillText('GRASSP  HUB', 48, 70);
   g.fillText('● LIVE', SW - 130, 70);
-  // document
-  const dx = 48, dy = 110, dw = SW - 96, dh = 520;
+
+  // live sketch canvas frame
+  const dx = 48, dy = 110, dw = SW - 96, dh = 430;
+  g.fillStyle = '#121214';
+  g.fillRect(dx, dy, dw, dh);
+  g.strokeStyle = 'rgba(255,255,255,.12)';
+  g.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
+
+  // subtle canvas grid
+  g.strokeStyle = 'rgba(255,255,255,.04)';
+  for (let x = dx + 42; x < dx + dw; x += 42) {
+    g.beginPath();
+    g.moveTo(x, dy);
+    g.lineTo(x, dy + dh);
+    g.stroke();
+  }
+  for (let y = dy + 42; y < dy + dh; y += 42) {
+    g.beginPath();
+    g.moveTo(dx, y);
+    g.lineTo(dx + dw, y);
+    g.stroke();
+  }
+
+  // animated multiplayer brush stroke
+  const steps = 64;
+  const prog = ((t * 0.35) % 1.25);
+  const drawN = Math.min(steps, Math.floor(prog * steps));
+  if (drawN > 1) {
+    g.strokeStyle = 'rgba(255,255,255,.9)';
+    g.lineWidth = 3.5;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    let px = 0, py = 0;
+    for (let i = 0; i <= drawN; i++) {
+      const u = i / steps;
+      const angle = u * Math.PI * 3.2;
+      px = dx + dw * 0.5 + Math.sin(angle) * (dw * 0.32) * (0.55 + 0.45 * Math.cos(u * Math.PI));
+      py = dy + dh * 0.5 + Math.cos(angle * 0.75) * (dh * 0.3);
+      if (i === 0) g.moveTo(px, py);
+      else g.lineTo(px, py);
+    }
+    g.stroke();
+    const gr = g.createRadialGradient(px, py, 0, px, py, 20);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.fillRect(px - 20, py - 20, 40, 40);
+  }
+
+  // 3 game mode pills
+  const modes = ['SKETCH', 'IMPOSTER', 'UNO'];
+  modes.forEach((m, i) => {
+    const active = Math.floor(t * 0.6) % 3 === i;
+    const mx = 48 + i * 142;
+    const my = 574;
+    g.fillStyle = active ? 'rgba(255,255,255,.92)' : '#141417';
+    g.fillRect(mx, my, 128, 36);
+    g.strokeStyle = 'rgba(255,255,255,.16)';
+    g.strokeRect(mx + 0.5, my + 0.5, 128, 36);
+    g.font = '500 13px "JetBrains Mono"';
+    g.fillStyle = active ? '#0b0b0c' : 'rgba(255,255,255,.65)';
+    g.textAlign = 'center';
+    g.fillText(m, mx + 64, my + 23);
+  });
+
+  // realtime room footer
+  g.fillStyle = '#fff';
+  g.font = '300 44px "Inter Tight"';
+  g.fillText('Socket.IO', SW / 2, 725);
+  g.font = 'italic 400 38px "Instrument Serif"';
+  g.fillStyle = 'rgba(255,255,255,.6)';
+  g.fillText('2–10 players live', SW / 2, 775);
+  g.font = '500 13px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.42)';
+  g.fillText('ROOM  SYNC  ·  CANVAS', SW / 2, 822);
+  g.textAlign = 'left';
+}
+
+function drawHealth(g, t) {
+  g.fillStyle = '#0b0b0c';
+  g.fillRect(0, 0, SW, SH);
+  g.font = '500 18px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.45)';
+  g.fillText('SWASTHYA  AI', 48, 70);
+  g.fillText('● CARE', SW - 125, 70);
+
+  // vitals card
+  const dx = 48, dy = 110, dw = SW - 96, dh = 460;
   g.fillStyle = '#121214';
   g.fillRect(dx, dy, dw, dh);
   g.strokeStyle = 'rgba(255,255,255,.1)';
   g.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
-  const beam = dy + ((t * 0.28) % 1) * dh;
-  for (let i = 0; i < 15; i++) {
-    const y = dy + 40 + i * 31;
-    const w = (0.45 + ((i * 37) % 50) / 100) * (dw - 70);
-    const risk = i === 4 || i === 9 || i === 12;
-    const lit = Math.abs(y - beam) < 26;
-    g.fillStyle = risk ? (lit || (t * 2 + i) % 3 < 1.6 ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.35)') : lit ? 'rgba(255,255,255,.4)' : 'rgba(255,255,255,.12)';
-    g.fillRect(dx + 35, y, w, 7);
-    if (risk) {
-      g.fillStyle = 'rgba(255,255,255,.9)';
-      g.beginPath();
-      g.arc(dx + 20, y + 3.5, 4, 0, Math.PI * 2);
-      g.fill();
-    }
+
+  // sweeping ECG waveform
+  const midY = dy + 200;
+  const scanX = dx + ((t * 0.28) % 1) * dw;
+  g.lineWidth = 2.5;
+  g.strokeStyle = 'rgba(255,255,255,.88)';
+  g.beginPath();
+  for (let x = 0; x <= dw; x += 4) {
+    const px = dx + x;
+    const phase = ((x / dw) * 2.5 + t * 0.35) % 1;
+    let y = 0;
+    if (phase > 0.42 && phase < 0.48) y = -18;
+    else if (phase >= 0.48 && phase < 0.52) y = 26;
+    else if (phase >= 0.52 && phase < 0.57) y = -74;
+    else if (phase >= 0.57 && phase < 0.62) y = 38;
+    else if (phase >= 0.65 && phase < 0.74) y = -14 * Math.sin(((phase - 0.65) / 0.09) * Math.PI);
+    const fade = Math.max(0.15, 1 - Math.abs(px - scanX) / (dw * 0.65));
+    if (x === 0) g.moveTo(px, midY + y * fade);
+    else g.lineTo(px, midY + y * fade);
   }
-  const grd = g.createLinearGradient(0, beam - 70, 0, beam);
-  grd.addColorStop(0, 'rgba(255,255,255,0)');
-  grd.addColorStop(1, 'rgba(255,255,255,.14)');
-  g.fillStyle = grd;
-  g.fillRect(dx, Math.max(dy, beam - 70), dw, Math.min(70, beam - dy));
-  g.fillStyle = 'rgba(255,255,255,.9)';
-  g.fillRect(dx, beam, dw, 2);
-  // score ring
-  const cx = SW / 2, cy = 760, r = 74;
-  const v = 0.72 * (0.5 - 0.5 * Math.cos(Math.min(1, (t % 6) / 2.2) * Math.PI));
+  g.stroke();
+
+  // status bars
+  for (let i = 0; i < 4; i++) {
+    const by = dy + 320 + i * 28;
+    const bw = (0.4 + 0.45 * (0.5 + 0.5 * Math.sin(t + i * 1.3))) * (dw - 70);
+    g.fillStyle = 'rgba(255,255,255,.1)';
+    g.fillRect(dx + 35, by, dw - 70, 6);
+    g.fillStyle = 'rgba(255,255,255,.7)';
+    g.fillRect(dx + 35, by, bw, 6);
+  }
+
+  // care index ring
+  const cx = SW / 2, cy = 730, r = 72;
+  const v = 0.94 * (0.5 - 0.5 * Math.cos(Math.min(1, (t % 6) / 2.2) * Math.PI));
   g.lineWidth = 8;
   g.strokeStyle = 'rgba(255,255,255,.08)';
   g.beginPath();
@@ -57,56 +154,28 @@ function drawPolicy(g, t) {
   g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + v * Math.PI * 2);
   g.stroke();
   g.fillStyle = '#fff';
-  g.font = '300 54px "Inter Tight"';
+  g.font = '300 50px "Inter Tight"';
   g.textAlign = 'center';
   g.fillText(String(Math.round(v * 100)), cx, cy + 14);
   g.font = '500 13px "JetBrains Mono"';
   g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('RISK SCORE', cx, cy + 40);
+  g.fillText('SANJEEVAN  AI', cx, cy + 40);
   g.textAlign = 'left';
 }
 
-function drawHeat(g, t) {
+function drawArchive(g, t) {
   g.fillStyle = '#0b0b0c';
   g.fillRect(0, 0, SW, SH);
   g.font = '500 18px "JetBrains Mono"';
   g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('RELEASE RISK', 48, 70);
-  g.fillText('v4.2', SW - 100, 70);
-  const cols = 9, rows = 15, pad = 48, gap = 6;
-  const cw = (SW - pad * 2 - gap * (cols - 1)) / cols;
-  for (let y = 0; y < rows; y++)
-    for (let x = 0; x < cols; x++) {
-      const w = (Math.sin(x * 0.7 + t * 0.9) + Math.cos(y * 0.45 - t * 0.7) + Math.sin((x + y) * 0.3 + t * 0.4)) / 3;
-      const v = Math.max(0, Math.min(1, 0.5 + w * 0.6 + Math.sin(x * 12.9 + y * 78.2) * 0.12));
-      g.fillStyle = `rgba(240,240,243,${0.05 + v * 0.85})`;
-      g.fillRect(pad + x * (cw + gap), 110 + y * (cw + gap), cw, cw);
-    }
-  const by = 110 + rows * (cw + gap) + 30;
-  const grd = g.createLinearGradient(pad, 0, SW - pad, 0);
-  grd.addColorStop(0, 'rgba(255,255,255,.05)');
-  grd.addColorStop(1, 'rgba(255,255,255,.95)');
-  g.fillStyle = grd;
-  g.fillRect(pad, by, SW - pad * 2, 6);
-  g.font = '500 13px "JetBrains Mono"';
-  g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('LOW', pad, by + 30);
-  g.textAlign = 'right';
-  g.fillText('HIGH', SW - pad, by + 30);
-  g.textAlign = 'left';
-}
+  g.fillText('CODE  LAB', 48, 70);
+  g.fillText('WIP', SW - 95, 70);
 
-function drawCloset(g, t) {
-  g.fillStyle = '#0b0b0c';
-  g.fillRect(0, 0, SW, SH);
-  g.font = '500 18px "JetBrains Mono"';
-  g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('AI  STYLIST', 48, 70);
-  const cx = SW / 2, cy = 420;
+  const cx = SW / 2, cy = 410;
   const rings = [
-    [190, 70, 0.4, 'OCCASION'],
-    [140, 120, -0.6, 'BUDGET'],
-    [215, 150, 1.2, 'STYLE'],
+    [185, 68, 0.4, 'TYPESCRIPT'],
+    [135, 118, -0.6, 'REACT'],
+    [210, 148, 1.2, 'NODE.JS'],
   ];
   rings.forEach(([rx, ry, rot, label], i) => {
     g.save();
@@ -127,8 +196,9 @@ function drawCloset(g, t) {
     g.restore();
     g.font = '500 13px "JetBrains Mono"';
     g.fillStyle = 'rgba(255,255,255,.4)';
-    g.fillText(label, [60, 330, 70][i], [190, 660, 640][i]);
+    g.fillText(label, [56, 335, 70][i], [188, 658, 638][i]);
   });
+
   const s = 1 + Math.sin(t * 2) * 0.12;
   g.save();
   g.translate(cx, cy);
@@ -147,14 +217,14 @@ function drawCloset(g, t) {
   g.font = '300 44px "Inter Tight"';
   g.fillStyle = '#fff';
   g.textAlign = 'center';
-  g.fillText('Head-to-toe', cx, 760);
+  g.fillText('Next build', cx, 756);
   g.font = 'italic 400 40px "Instrument Serif"';
   g.fillStyle = 'rgba(255,255,255,.6)';
-  g.fillText('in one conversation', cx, 808);
+  g.fillText('in the works', cx, 804);
   g.textAlign = 'left';
 }
 
-const DRAW = [drawPolicy, drawHeat, drawCloset];
+const DRAW = [drawPlayground, drawHealth, drawArchive];
 
 function Monolith({ i, pos }) {
   const root = useRef();
