@@ -357,6 +357,18 @@ html.has-cursor * {
   opacity: 1;
   transform: none;
 }
+.wc-collab {
+  margin: 1rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s var(--ease) 0.35s, transform 0.9s var(--ease) 0.35s;
+}
+.pnl.on .wc-collab {
+  opacity: 0.65;
+  transform: none;
+}
 
 /* skills */
 .pnl-skills {

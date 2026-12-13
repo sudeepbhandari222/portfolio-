@@ -167,6 +167,7 @@ export default function Overlay({ ready }) {
                 </li>
               ))}
             </ul>
+            {p.collab && <p className="mono dim wc-collab">{p.collab}</p>}
           </div>
         )
       )}
