@@ -20,16 +20,28 @@ export default function Towers() {
   useEffect(() => {
     const gh = STATS.find((s) => s.liveGithub);
     if (!gh) return;
-    fetch('https://github-contributions-api.jogruber.de/v4/sudeepbhandari222?y=last')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        const total = d?.total?.lastYear;
-        if (typeof total === 'number' && total > 0) {
-          gh.value = total;
-          gh.h = Math.min(5.2, Math.max(2.6, 2.4 + total / 25));
-        }
+    let alive = true;
+    const sync = () => {
+      fetch(`https://github-contributions-api.jogruber.de/v4/sudeepbhandari222?y=last&_=${Date.now()}`, {
+        cache: 'no-store',
       })
-      .catch(() => {});
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!alive) return;
+          const total = d?.total?.lastYear;
+          if (typeof total === 'number' && total > 0) {
+            gh.value = total;
+            gh.h = Math.min(5.2, Math.max(2.6, 2.4 + total / 25));
+          }
+        })
+        .catch(() => {});
+    };
+    sync();
+    const id = setInterval(sync, 60000);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
   }, []);
 
   useFrame((s) => {
