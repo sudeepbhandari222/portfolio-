@@ -27,16 +27,17 @@ export const PROJECTS = [
     stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'JavaScript'],
   },
   {
-    tag: 'Lab · Upcoming',
-    title: 'Code',
-    em: 'Archive',
-    desc: 'A space reserved for upcoming full-stack experiments, multiplayer prototypes, and future hackathon builds.',
-    stack: ['TypeScript', 'React', 'Node.js'],
+    tag: 'AgriTech · Accessibility · Hackathon',
+    title: 'Kishan',
+    em: 'Sathi',
+    desc: 'An accessible agricultural marketplace prototype built for the HISSAN Inter College Hackathon 2083 — pairing a web marketplace with a simulated Nepali keypad phone (IVR 55555) via shared localStorage.',
+    repoUrl: 'https://github.com/sudeepbhandari222/kishan-sathi',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'localStorage', 'IVR Sim'],
   },
 ];
 
 export const STATS = [
-  { label: 'Hackathons', value: 2, suffix: '', h: 3.4 },
+  { label: 'Hackathons', value: 3, suffix: '', h: 3.6 },
   { label: 'Runner-Up', value: 1, suffix: 'st', h: 4.8 },
   { label: 'GitHub Commits', value: 32, suffix: '+', h: 4.1, liveGithub: true },
   { label: 'Certificates', value: 7, suffix: '', h: 3.8 },

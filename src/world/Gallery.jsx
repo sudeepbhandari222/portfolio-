@@ -163,68 +163,72 @@ function drawHealth(g, t) {
   g.textAlign = 'left';
 }
 
-function drawArchive(g, t) {
+function drawKishan(g, t) {
   g.fillStyle = '#0b0b0c';
   g.fillRect(0, 0, SW, SH);
   g.font = '500 18px "JetBrains Mono"';
   g.fillStyle = 'rgba(255,255,255,.45)';
-  g.fillText('CODE  LAB', 48, 70);
-  g.fillText('WIP', SW - 95, 70);
+  g.fillText('KISHAN  SATHI', 48, 70);
+  g.fillText('IVR 55555', SW - 150, 70);
 
-  const cx = SW / 2, cy = 410;
-  const rings = [
-    [185, 68, 0.4, 'TYPESCRIPT'],
-    [135, 118, -0.6, 'REACT'],
-    [210, 148, 1.2, 'NODE.JS'],
-  ];
-  rings.forEach(([rx, ry, rot, label], i) => {
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(rot + t * 0.05 * (i % 2 ? -1 : 1));
-    g.strokeStyle = 'rgba(255,255,255,.22)';
-    g.lineWidth = 1.5;
-    g.beginPath();
-    g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    g.stroke();
-    const a = t * (0.6 + i * 0.25) + i * 2;
-    const px = Math.cos(a) * rx, py = Math.sin(a) * ry;
-    const gr = g.createRadialGradient(px, py, 0, px, py, 22);
-    gr.addColorStop(0, 'rgba(255,255,255,1)');
-    gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr;
-    g.fillRect(px - 22, py - 22, 44, 44);
-    g.restore();
-    g.font = '500 13px "JetBrains Mono"';
-    g.fillStyle = 'rgba(255,255,255,.4)';
-    g.fillText(label, [56, 335, 70][i], [188, 658, 638][i]);
-  });
+  // Dual-access frame: Web + Keypad Phone IVR
+  const dx = 48, dy = 110, dw = SW - 96, dh = 460;
+  g.fillStyle = '#121214';
+  g.fillRect(dx, dy, dw, dh);
+  g.strokeStyle = 'rgba(255,255,255,.1)';
+  g.strokeRect(dx + 0.5, dy + 0.5, dw, dh);
 
-  const s = 1 + Math.sin(t * 2) * 0.12;
-  g.save();
-  g.translate(cx, cy);
-  g.rotate(t * 0.3);
-  g.scale(s, s);
-  g.fillStyle = '#fff';
-  g.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const r = i % 2 ? 9 : 34;
-    const a = (i / 8) * Math.PI * 2;
-    g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
-  }
-  g.closePath();
-  g.fill();
-  g.restore();
-  g.font = '300 44px "Inter Tight"';
-  g.fillStyle = '#fff';
+  // Keypad phone silhouette (3x4 grid)
+  const kw = 160, kh = 270;
+  const kx = SW / 2 - kw / 2, ky = dy + 56;
+  g.strokeStyle = 'rgba(255,255,255,.24)';
+  g.lineWidth = 2;
+  g.strokeRect(kx, ky, kw, kh);
+  g.fillStyle = 'rgba(255,255,255,.08)';
+  g.fillRect(kx + 18, ky + 18, kw - 36, 54);
+  g.font = '500 13px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.85)';
   g.textAlign = 'center';
-  g.fillText('Next build', cx, 756);
-  g.font = 'italic 400 40px "Instrument Serif"';
+  g.fillText('DIAL 55555', SW / 2, ky + 50);
+
+  const activeKey = Math.floor(t * 2.2) % 12;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = r * 3 + c;
+      const bx = kx + 22 + c * 42;
+      const by = ky + 92 + r * 40;
+      const lit = idx === activeKey;
+      g.fillStyle = lit ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.14)';
+      g.fillRect(bx, by, 32, 26);
+    }
+  }
+
+  // Sync wave between Keypad & Web
+  const sy = dy + 382;
+  g.strokeStyle = 'rgba(255,255,255,.55)';
+  g.lineWidth = 2;
+  g.beginPath();
+  for (let x = 0; x <= dw - 80; x += 6) {
+    const px = dx + 40 + x;
+    const py = sy + Math.sin(x * 0.04 - t * 3) * 12;
+    if (x === 0) g.moveTo(px, py);
+    else g.lineTo(px, py);
+  }
+  g.stroke();
+
+  g.font = '300 42px "Inter Tight"';
+  g.fillStyle = '#fff';
+  g.fillText('Web + Keypad', SW / 2, 725);
+  g.font = 'italic 400 36px "Instrument Serif"';
   g.fillStyle = 'rgba(255,255,255,.6)';
-  g.fillText('in the works', cx, 804);
+  g.fillText('accessible agri-market', SW / 2, 775);
+  g.font = '500 13px "JetBrains Mono"';
+  g.fillStyle = 'rgba(255,255,255,.42)';
+  g.fillText('HISSAN  HACKATHON  2083', SW / 2, 822);
   g.textAlign = 'left';
 }
 
-const DRAW = [drawPlayground, drawHealth, drawArchive];
+const DRAW = [drawPlayground, drawHealth, drawKishan];
 
 function Monolith({ i, pos }) {
   const root = useRef();
