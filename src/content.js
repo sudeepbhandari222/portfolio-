@@ -47,7 +47,7 @@ export const JOURNEY = [
   {
     year: '2025',
     role: 'High School & First Code',
-    place: 'Starting Point · Nepal',
+    place: 'Oxford Secondary School · Butwal',
     note: '2025 · Discovered HTML, CSS & the world of IT',
   },
   {
